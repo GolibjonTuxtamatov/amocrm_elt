@@ -3,6 +3,9 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+#dlt
+.dlt/secrets
+
 auth.json
 
 # C extensions

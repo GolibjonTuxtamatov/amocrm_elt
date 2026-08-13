@@ -14,18 +14,20 @@ header = {
     "Authorization": f"Bearer {keys['token']}"
 }
 
-all_data = []
-page = 1
-while True:
-    respone = requests.get(ENDPOINTS['companies'],headers=header,params={'page':page,'limit':250})
-    if respone.status_code == 204:
-        break
 
-    page+=1
+def get_all_data(name,url):
+    all_data = []
+    page = 1
+    while True:
+        respone = requests.get(url,headers=header,params={'page':page,'limit':250})
+        if respone.status_code == 204:
+            break
 
-    data = respone.json()['_embedded']['companies']
-    if not data:
-        break
-    all_data.extend(data)
+        page+=1
 
-len(all_data)
+        data = respone.json()['_embedded'][name]
+        if not data:
+            break
+        all_data.extend(data)
+
+    return all_data
